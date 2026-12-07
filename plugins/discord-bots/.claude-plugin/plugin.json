@@ -1,0 +1,26 @@
+{
+  "name": "discord-bots",
+  "displayName": "Discord Bots",
+  "version": "1.0.0",
+  "description": "Claude Code skills for Discord bots and apps as of December 2026: tokens, OAuth2 installs (guild and user), the gateway, intents and privileged intents, sharding; slash commands and interactions (3-second deadline, deferral, Ed25519 verification); message, embed, Components V2 and poll limits; permission bitfields, overwrites and role hierarchy; rate limits, 429 handling and the invalid-request ban; and the developer policy, monetization and token security.",
+  "author": {
+    "name": "Viprasol Tech",
+    "email": "support@viprasol.com",
+    "url": "https://viprasol.com"
+  },
+  "homepage": "https://github.com/Viprasol-Tech/claude-discord-bot-skills",
+  "repository": "https://github.com/Viprasol-Tech/claude-discord-bot-skills",
+  "license": "MIT",
+  "keywords": [
+    "discord",
+    "discord-bot",
+    "discord-py",
+    "discord-js",
+    "slash-commands",
+    "discord-api",
+    "discord-components",
+    "discord-permissions",
+    "chatbot",
+    "claude-code-skills"
+  ]
+}

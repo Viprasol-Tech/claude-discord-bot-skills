@@ -1,0 +1,25 @@
+{
+  "name": "claude-discord-bot-skills",
+  "description": "Free Claude Code skills for Discord bots and apps (API v10, December 2026): gateway and intents, slash commands and interactions, messages, embeds and Components V2, permissions, rate limits and sharding, and the developer policy.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "discord-bots",
+      "source": "./plugins/discord-bots",
+      "description": "6 skills: bot-setup-gateway, interactions-commands, messages-components, permissions-roles, rate-limits-scale and policy-security, with a tested message/embed limit checker and a permissions calculator.",
+      "category": "development",
+      "tags": [
+        "discord",
+        "discord-bot",
+        "discord-py",
+        "discord-js",
+        "slash-commands",
+        "chatbot",
+        "bots"
+      ]
+    }
+  ]
+}
