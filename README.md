@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude Discord Bot Skills: Discord bots that answer in time, stay in limits and never leak a token." width="100%">
 
-### Claude Code skills for Discord bots and apps, current to December 2026
+# Claude Discord Bot Skills: discord.js, discord.py and the API
+
+Claude Code skills for Discord bots and apps, current to December 2026.
 
 **Gateway and intents · slash commands and interactions · embeds and Components V2 · permissions · rate limits · developer policy**<br>
 Privileged intents moved to a 10,000-user review, channels the bot can't see are now hidden, and interactions still give you 3 seconds. Your bot needs to know.
@@ -13,7 +15,7 @@ Privileged intents moved to a 10,000-user review, channels the bot can't see are
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-discord-bot-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-discord-bot-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [What's inside](#-whats-inside) · [Examples](#-just-ask) · [Scripts](#-bundled-scripts) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -64,7 +66,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-discord-bot-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -155,6 +165,30 @@ permissions you need:
 $ python discord_perms.py invite --client-id 157730590492196864 view_channel send_messages send_messages_in_threads embed_links read_message_history
 https://discord.com/oauth2/authorize?client_id=157730590492196864&scope=bot+applications.commands&permissions=274877991936&integration_type=0
 ```
+
+## ❓ Questions people ask
+
+### Why does my Discord bot disconnect with close code 4014?
+
+Close code 4014 (`DisallowedIntents`) means a privileged intent is not both switched on in the portal and requested in code. Enable it under Bot > Privileged Gateway Intents and request it in code. An invalid intent bit closes with 4013 instead. Do not reconnect until you fix the cause.
+[More on this](plugins/discord-bots/skills/bot-setup-gateway/SKILL.md)
+
+### Why does Discord show "The application did not respond" for my slash command?
+
+Discord requires an initial response to an interaction within 3 seconds. Otherwise it shows that message and the token dies. For slow work, send a deferred reply (callback type 5, which shows thinking) and follow up later. After a response, the token stays valid for 15 minutes for followups and edits.
+[More on this](plugins/discord-bots/skills/interactions-commands/SKILL.md)
+
+### What changed for Discord privileged intents in June 2026?
+
+Since 10 June 2026, Discord privileged intents are free to toggle until the app reaches 10,000 unique users. Past that, Discord notifies you, you must apply within 90 days and re-apply every year. Intent review is now separate from App Verification, though older pages still mention 100 servers.
+[More on this](plugins/discord-bots/skills/bot-setup-gateway/SKILL.md)
+
+### What gets a Discord bot's IP banned by Cloudflare for invalid requests?
+
+Discord applies a temporary Cloudflare ban after 10,000 responses with 401, 403 or 429 per 10 minutes per IP. Most bans come from error storms, such as a retry loop on 403 or 401. The ban covers the whole IP, so every bot on that server is affected. Discord does not publish how long it lasts.
+[More on this](plugins/discord-bots/skills/rate-limits-scale/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 
