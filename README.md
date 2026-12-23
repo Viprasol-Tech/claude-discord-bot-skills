@@ -216,6 +216,7 @@ Corrections that link Discord's developer docs are the most valuable
 contribution: the API changes every month. See
 [CONTRIBUTING.md](CONTRIBUTING.md) and run `python tests/validate_repo.py`
 before opening a PR. More free Claude Code packs from Viprasol:
+[claude-image-editing-skills](https://github.com/Viprasol-Tech/claude-image-editing-skills) ·
 [claude-youtube-analytics-skills](https://github.com/Viprasol-Tech/claude-youtube-analytics-skills) ·
 [claude-mt5-skills](https://github.com/Viprasol-Tech/claude-mt5-skills) ·
 [claude-trading-risk-skills](https://github.com/Viprasol-Tech/claude-trading-risk-skills) ·
